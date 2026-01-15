@@ -1,0 +1,29 @@
+model:
+  vocab_size: 50257
+  d_model: 512
+  n_heads: 8
+  n_kv_heads: 8        # For GQA: set < n_heads (e.g., 4 or 2)
+  n_layers: 6
+  max_seq_len: 256
+  dropout: 0.1
+  ffn_hidden_mult: 2.67  # SwiGLU hidden = d_model * ffn_hidden_mult
+  rope_theta: 10000.0
+
+optimizer:
+  lr: 3e-4
+  weight_decay: 0.1
+  betas: [0.9, 0.95]
+
+scheduler:
+  warmup_steps: 100
+  max_steps: 5000
+  min_lr: 1e-5
+
+data:
+  batch_size: 32
+  context_length: 256
+  data_path: "data/TinyStories/val.bin"
+
+training:
+  log_interval: 10
+  device: "cuda"
